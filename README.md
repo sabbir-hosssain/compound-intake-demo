@@ -4,6 +4,8 @@
 > Prototyped by Sabbir Hossain with AI coding assistants (Claude) under an architect-defined harness.
 > Synthetic data. Fictional, illustrative formulas and limits. Not for clinical use.
 
+**See the idea in 2 minutes:** https://sabbir-hosssain.github.io/compound-intake-demo/
+
 ## The problem
 A compound prescription often arrives as free text, because the sending e-prescribing system doesn't send
 structured compound ingredients. Someone has to work out which formulation the prescriber meant: which
@@ -153,7 +155,8 @@ Also known at the time of writing:
 ## See it run
 A static replay viewer plays four synthetic cases (clean, ambiguous, unsafe, prompt injection) stage by stage and
 ends at the pharmacist's review, where you can try Confirm, Correct or Clarify. It replays recorded runs; nothing
-is saved. Run it locally with `make viewer`; see [viewer/README.md](viewer/README.md).
+is saved. [Replay viewer](https://sabbir-hosssain.github.io/compound-intake-demo/replay.html) (live). Run it
+locally with `make viewer`; see [viewer/README.md](viewer/README.md).
 
 ## Run it (no API key needed)
 Needs Python 3.12 and [uv](https://docs.astral.sh/uv/). Everything below runs in REPLAY mode from recorded
