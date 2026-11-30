@@ -6,6 +6,7 @@ is ever absolute. Scripts may only fetch same-origin `traces/…` or `story/fact
 """
 
 import html
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -306,6 +307,65 @@ def test_reduced_motion_rule_and_visible_focus() -> None:
     assert "@media (prefers-reduced-motion: reduce)" in css
     assert ":focus-visible" in css
     assert "prefers-reduced-motion" in (STORY / "story.js").read_text(encoding="utf-8")
+
+
+# --- 4 pipeline animation (S6.4) ---------------------------------------------------------------------
+
+
+def _story_js() -> str:
+    return (STORY / "story.js").read_text(encoding="utf-8")
+
+
+def _fetched(js: str) -> list[str]:
+    return [part.split(")")[0].strip().strip("\"'`") for part in js.split("fetch(")[1:]]
+
+
+def test_pipeline_fetches_the_clean_and_unsafe_traces_and_they_exist() -> None:
+    fetched = _fetched(_story_js())
+    assert "traces/clean.json" in fetched and "traces/unsafe.json" in fetched
+    for rel in fetched:
+        assert (VIEWER / rel).is_file(), rel
+
+
+def test_story_js_hard_codes_no_flag_ids() -> None:
+    js = _story_js()
+    assert not re.search(r"R\d-\d\d", js), "flag ids come from the trace"
+    assert not re.search(r"M-\d\d", js), "flag ids come from the trace"
+
+
+def test_story_js_hard_codes_no_stage_names_or_order() -> None:
+    js = _story_js()
+    for name in ("clean.json", "unsafe.json"):
+        for stage in json.loads((VIEWER / "traces" / name).read_text(encoding="utf-8"))["pipeline"]:
+            assert stage["name"].lower() not in js.lower(), stage["name"]
+            assert not re.search(rf"""["'`]{stage["key"]}["'`]""", js), stage["key"]
+    # Kinds are read per stage; the only kind written in story.js is the one the dashed arrow starts from.
+    assert len(re.findall(r"""["'`](INPUT|CODE|LLM|HUMAN)["'`]""", js)) <= 1, "no list of stage kinds"
+
+
+def test_confirm_state_is_read_from_the_trace() -> None:
+    js = _story_js()
+    assert "confirm_blockers" in js and ".pipeline" in js and ".stages" in js
+
+
+def test_flag_tray_items_are_never_removed() -> None:
+    """Flags are only ever added: no code path in story.js removes a single element or list item."""
+    js = _story_js()
+    for marker in ("removeChild", ".remove(", "replaceChild", "splice(", ".pop(", ".shift(", "outerHTML"):
+        assert marker not in js, marker
+
+
+def test_pipeline_is_scroll_triggered_with_reduced_motion_fallback() -> None:
+    js = _story_js()
+    assert "IntersectionObserver" in js and "prefers-reduced-motion" in js
+    assert "<svg" in js and re.search(r"<title\b", js), "the generated SVG carries a <title>"
+    assert 'aria-pressed' in js, "the scenario toggle exposes its state"
+
+
+def test_pipeline_text_equivalent_names_the_blocked_arrow() -> None:
+    text = _strip_tags(_section_html("pipeline"))
+    assert "no code path from model output to the record" in text
+    assert "CONFIRM" in text and "BLOCK" in text
 
 
 def test_no_positive_tabindex_and_buttons_are_native(page: _Page) -> None:

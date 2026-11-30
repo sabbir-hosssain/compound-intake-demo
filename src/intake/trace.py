@@ -26,11 +26,26 @@ from intake.models import Flag, Proposal, ProposalStatus
 from intake.pipeline import Library, build_proposal, load_library
 from intake.review import REASON_CODES, confirm_blockers, formula_diff, review_flag_ids
 
-TRACE_VERSION = 1
+TRACE_VERSION = 2  # 2: adds `pipeline` (S6.4)
 FIXED_CREATED_AT = datetime(2026, 11, 1, 12, 0, tzinfo=UTC)
 GOLDEN_DIR = REPO_ROOT / "data" / "golden"
 VIEWER_TRACES = REPO_ROOT / "viewer" / "traces"
 MATCHER_PREFIX = "M-"
+
+# The nine stages in run order, with their README colour-code kind. `key` names the `stages` entry that
+# holds a stage's data (pass1, pass2 and match carry flags), where there is one. The explainer page reads
+# this list from the trace instead of keeping its own copy of the stage names.
+PIPELINE: list[dict[str, str]] = [
+    {"key": "intake", "name": "Intake", "kind": "INPUT"},
+    {"key": "pass1", "name": "Rules pass 1", "kind": "CODE"},
+    {"key": "extract", "name": "LLM extract", "kind": "LLM"},
+    {"key": "schema", "name": "Schema validation", "kind": "CODE"},
+    {"key": "pass2", "name": "Rules pass 2", "kind": "CODE"},
+    {"key": "match", "name": "Matcher", "kind": "CODE"},
+    {"key": "explain", "name": "LLM explain", "kind": "LLM"},
+    {"key": "proposal", "name": "Proposal", "kind": "CODE"},
+    {"key": "review", "name": "Pharmacist review", "kind": "HUMAN"},
+]
 
 # Viewer order. `source` is ("demo", case_id) from data/demo or ("golden", case_id) from data/golden.
 SCENARIOS: list[dict[str, Any]] = [
@@ -130,8 +145,9 @@ def build_trace(
             "text": text.rstrip("\n"),
             "input_hash": hashlib.sha256(text.encode("utf-8")).hexdigest(),
         },
+        "pipeline": [dict(stage) for stage in PIPELINE],
         "stages": {
-            "pass1": {"flags": _flags(by_stage["pass1"]), "rules_version": proposal.rules_version},
+            "pass1":{"flags": _flags(by_stage["pass1"]), "rules_version": proposal.rules_version},
             "extract": {
                 "status": "MANUAL" if manual else "OK",
                 "extraction": proposal.extraction.model_dump(mode="json") if proposal.extraction else None,
