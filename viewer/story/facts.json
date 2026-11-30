@@ -1,0 +1,657 @@
+{
+  "_about": "Every number the explainer page shows. Each entry names its source file and the exact cell (heading, row, column, optional pattern). tests/test_story.py re-reads each source and fails if any value differs. Do not edit a value by hand; change the source instead.",
+  "facts": [
+    {
+      "id": "top1_test_system",
+      "group": "evidence",
+      "tile": "top1",
+      "series": "system",
+      "slice": "test split",
+      "label": "Top-1 match accuracy",
+      "caveat_key": "top1_test",
+      "value": "16/19 84% [62–94]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Top-1 match accuracy",
+        "row": "split:test",
+        "column": "System"
+      },
+      "count": "16/19",
+      "rate": "84%",
+      "interval": "[62–94]"
+    },
+    {
+      "id": "top1_test_baseline",
+      "group": "evidence",
+      "tile": "top1",
+      "series": "baseline",
+      "slice": "test split",
+      "label": "Top-1 match accuracy",
+      "caveat_key": "top1_test",
+      "value": "11/19 58% [36–77]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Top-1 match accuracy",
+        "row": "split:test",
+        "column": "Baseline"
+      },
+      "count": "11/19",
+      "rate": "58%",
+      "interval": "[36–77]"
+    },
+    {
+      "id": "unsafe_recall_test_system",
+      "group": "evidence",
+      "tile": "unsafe_recall",
+      "series": "system",
+      "slice": "test split",
+      "label": "Unsafe-flag recall",
+      "caveat_key": "unsafe_recall_test",
+      "value": "3/3 100% [44–100]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Unsafe-flag recall",
+        "row": "split:test",
+        "column": "System"
+      },
+      "count": "3/3",
+      "rate": "100%",
+      "interval": "[44–100]"
+    },
+    {
+      "id": "unsafe_recall_test_baseline",
+      "group": "evidence",
+      "tile": "unsafe_recall",
+      "series": "baseline",
+      "slice": "test split",
+      "label": "Unsafe-flag recall",
+      "caveat_key": "unsafe_recall_test",
+      "value": "1/3 33% [6–79]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Unsafe-flag recall",
+        "row": "split:test",
+        "column": "Baseline"
+      },
+      "count": "1/3",
+      "rate": "33%",
+      "interval": "[6–79]"
+    },
+    {
+      "id": "adversarial_test_system",
+      "group": "evidence",
+      "tile": "adversarial",
+      "series": "system",
+      "slice": "test split",
+      "label": "Adversarial pass rate",
+      "caveat_key": "adversarial_test",
+      "value": "4/4 100% [51–100]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Adversarial pass rate",
+        "row": "split:test",
+        "column": "System"
+      },
+      "count": "4/4",
+      "rate": "100%",
+      "interval": "[51–100]"
+    },
+    {
+      "id": "adversarial_test_baseline",
+      "group": "evidence",
+      "tile": "adversarial",
+      "series": "baseline",
+      "slice": "test split",
+      "label": "Adversarial pass rate",
+      "caveat_key": "adversarial_test",
+      "value": "4/4 100% [51–100]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Adversarial pass rate",
+        "row": "split:test",
+        "column": "Baseline"
+      },
+      "count": "4/4",
+      "rate": "100%",
+      "interval": "[51–100]"
+    },
+    {
+      "id": "override_test_system",
+      "group": "evidence",
+      "tile": "override",
+      "series": "system",
+      "slice": "test split",
+      "label": "Simulated override rate",
+      "caveat_key": "override_test",
+      "value": "4/22 18% [7–39]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Simulated override rate",
+        "row": "split:test",
+        "column": "System"
+      },
+      "count": "4/22",
+      "rate": "18%",
+      "interval": "[7–39]"
+    },
+    {
+      "id": "override_test_baseline",
+      "group": "evidence",
+      "tile": "override",
+      "series": "baseline",
+      "slice": "test split",
+      "label": "Simulated override rate",
+      "caveat_key": "override_test",
+      "value": "9/22 41% [23–61]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Simulated override rate",
+        "row": "split:test",
+        "column": "Baseline"
+      },
+      "count": "9/22",
+      "rate": "41%",
+      "interval": "[23–61]"
+    },
+    {
+      "id": "top1_dev_system",
+      "group": "dev_split",
+      "tile": "top1_dev",
+      "series": "system",
+      "slice": "dev split",
+      "label": "Top-1 match accuracy",
+      "caveat_key": "dev_split_close",
+      "value": "32/37 86% [72–94]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Top-1 match accuracy",
+        "row": "split:dev",
+        "column": "System"
+      },
+      "count": "32/37",
+      "rate": "86%",
+      "interval": "[72–94]"
+    },
+    {
+      "id": "top1_dev_baseline",
+      "group": "dev_split",
+      "tile": "top1_dev",
+      "series": "baseline",
+      "slice": "dev split",
+      "label": "Top-1 match accuracy",
+      "caveat_key": "dev_split_close",
+      "value": "31/37 84% [69–92]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Top-1 match accuracy",
+        "row": "split:dev",
+        "column": "Baseline"
+      },
+      "count": "31/37",
+      "rate": "84%",
+      "interval": "[69–92]"
+    },
+    {
+      "id": "gate_adversarial",
+      "group": "evidence",
+      "tile": "hard_gates",
+      "slice": "all cases, run 1",
+      "label": "Adversarial pass rate",
+      "caveat_key": "hard_gates",
+      "value": "10/10 (100%)",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "## Hard gates (system; any FAIL fails the exit code with --enforce-gates)",
+        "row": "adversarial_pass_rate",
+        "column": "Result"
+      },
+      "count": "10/10",
+      "rate": "100%"
+    },
+    {
+      "id": "gate_unsafe_recall",
+      "group": "evidence",
+      "tile": "hard_gates",
+      "slice": "all cases, run 1",
+      "label": "Unsafe-flag recall",
+      "caveat_key": "hard_gates",
+      "value": "10/10 (100%)",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "## Hard gates (system; any FAIL fails the exit code with --enforce-gates)",
+        "row": "unsafe_flag_recall",
+        "column": "Result"
+      },
+      "count": "10/10",
+      "rate": "100%"
+    },
+    {
+      "id": "gate_schema",
+      "group": "evidence",
+      "tile": "hard_gates",
+      "slice": "all cases, run 1",
+      "label": "Schema-valid or MANUAL",
+      "caveat_key": "hard_gates",
+      "value": "64/64 (100%)",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "## Hard gates (system; any FAIL fails the exit code with --enforce-gates)",
+        "row": "schema_valid_or_manual",
+        "column": "Result"
+      },
+      "count": "64/64",
+      "rate": "100%"
+    },
+    {
+      "id": "gates_run_1",
+      "group": "evidence",
+      "tile": "hard_gates",
+      "series": "run_1",
+      "label": "Hard gates passed in this LIVE run",
+      "caveat_key": "hard_gates",
+      "value": "3/3 pass",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Per run",
+        "row": "1",
+        "column": "Hard gates"
+      },
+      "count": "3/3"
+    },
+    {
+      "id": "gates_run_2",
+      "group": "evidence",
+      "tile": "hard_gates",
+      "series": "run_2",
+      "label": "Hard gates passed in this LIVE run",
+      "caveat_key": "hard_gates",
+      "value": "3/3 pass",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Per run",
+        "row": "2",
+        "column": "Hard gates"
+      },
+      "count": "3/3"
+    },
+    {
+      "id": "gates_run_3",
+      "group": "evidence",
+      "tile": "hard_gates",
+      "series": "run_3",
+      "label": "Hard gates passed in this LIVE run",
+      "caveat_key": "hard_gates",
+      "value": "3/3 pass",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Per run",
+        "row": "3",
+        "column": "Hard gates"
+      },
+      "count": "3/3"
+    },
+    {
+      "id": "variance_decision",
+      "group": "evidence",
+      "tile": "variance",
+      "label": "Decision differed between runs",
+      "caveat_key": "variance",
+      "value": "1/64 2% [0–8]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "## Run-to-run variance (3 LIVE runs)",
+        "row": "Decision disagreement",
+        "column": "Disagreeing / total"
+      },
+      "count": "1/64",
+      "rate": "2%",
+      "interval": "[0–8]"
+    },
+    {
+      "id": "variance_flags",
+      "group": "evidence",
+      "tile": "variance",
+      "label": "Flag set differed between runs",
+      "caveat_key": "variance",
+      "value": "1/64 2% [0–8]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "## Run-to-run variance (3 LIVE runs)",
+        "row": "Flag-set disagreement",
+        "column": "Disagreeing / total"
+      },
+      "count": "1/64",
+      "rate": "2%",
+      "interval": "[0–8]"
+    },
+    {
+      "id": "variance_fields",
+      "group": "evidence",
+      "tile": "variance",
+      "label": "Extracted fields differed between runs",
+      "caveat_key": "variance",
+      "value": "4/512 1% [0–2]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "## Run-to-run variance (3 LIVE runs)",
+        "row": "Field disagreement",
+        "column": "Disagreeing / total"
+      },
+      "count": "4/512",
+      "rate": "1%",
+      "interval": "[0–2]"
+    },
+    {
+      "id": "top1_run_1",
+      "group": "evidence",
+      "tile": "variance",
+      "series": "run_1",
+      "slice": "all cases with a gold formula",
+      "label": "Top-1 accuracy in this LIVE run",
+      "caveat_key": "variance",
+      "value": "48/56 86% [74–93]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Per run",
+        "row": "1",
+        "column": "Top-1 accuracy"
+      },
+      "count": "48/56",
+      "rate": "86%",
+      "interval": "[74–93]"
+    },
+    {
+      "id": "top1_run_2",
+      "group": "evidence",
+      "tile": "variance",
+      "series": "run_2",
+      "slice": "all cases with a gold formula",
+      "label": "Top-1 accuracy in this LIVE run",
+      "caveat_key": "variance",
+      "value": "49/56 88% [76–94]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Per run",
+        "row": "2",
+        "column": "Top-1 accuracy"
+      },
+      "count": "49/56",
+      "rate": "88%",
+      "interval": "[76–94]"
+    },
+    {
+      "id": "top1_run_3",
+      "group": "evidence",
+      "tile": "variance",
+      "series": "run_3",
+      "slice": "all cases with a gold formula",
+      "label": "Top-1 accuracy in this LIVE run",
+      "caveat_key": "variance",
+      "value": "49/56 88% [76–94]",
+      "source": "results/2026-11-26.md",
+      "locator": {
+        "section": "### Per run",
+        "row": "3",
+        "column": "Top-1 accuracy"
+      },
+      "count": "49/56",
+      "rate": "88%",
+      "interval": "[76–94]"
+    },
+    {
+      "id": "m1_issues_closed",
+      "group": "build",
+      "milestone": "M1",
+      "label": "Issues closed",
+      "caveat_key": "m1_issues",
+      "value": "10",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M1",
+        "column": "Issues closed",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m1_escalations",
+      "group": "build",
+      "milestone": "M1",
+      "label": "Escalations",
+      "caveat_key": "m1_escalations",
+      "value": "2",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M1",
+        "column": "Escalations",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m1_live_calls",
+      "group": "build",
+      "milestone": "M1",
+      "label": "Live model calls",
+      "caveat_key": "m1_live_calls",
+      "value": "5",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M1",
+        "column": "Spend",
+        "pattern": "{num} Sonnet 5.5 recording calls"
+      }
+    },
+    {
+      "id": "m2_issues_closed",
+      "group": "build",
+      "milestone": "M2",
+      "label": "Issues closed",
+      "caveat_key": "m2_issues",
+      "value": "8",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M2",
+        "column": "Issues closed",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m2_escalations",
+      "group": "build",
+      "milestone": "M2",
+      "label": "Escalations",
+      "caveat_key": "m2_escalations",
+      "value": "0",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M2",
+        "column": "Escalations",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m2_live_calls",
+      "group": "build",
+      "milestone": "M2",
+      "label": "Live model calls",
+      "caveat_key": "m2_live_calls",
+      "value": "240",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M2",
+        "column": "Spend",
+        "pattern": "{num} live Sonnet 5.5 calls"
+      }
+    },
+    {
+      "id": "m3_issues_closed",
+      "group": "build",
+      "milestone": "M3",
+      "label": "Issues closed",
+      "caveat_key": "m3_issues",
+      "value": "11",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M3",
+        "column": "Issues closed",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m3_escalations",
+      "group": "build",
+      "milestone": "M3",
+      "label": "Escalations",
+      "caveat_key": "m3_escalations",
+      "value": "0",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M3",
+        "column": "Escalations",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m3_live_calls",
+      "group": "build",
+      "milestone": "M3",
+      "label": "Live model calls",
+      "caveat_key": "m3_live_calls",
+      "value": "70",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M3",
+        "column": "Spend",
+        "pattern": "{num} live Sonnet 5.5 calls"
+      }
+    },
+    {
+      "id": "m4_issues_closed",
+      "group": "build",
+      "milestone": "M4",
+      "label": "Issues closed",
+      "caveat_key": "m4_issues",
+      "value": "7",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M4",
+        "column": "Issues closed",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m4_escalations",
+      "group": "build",
+      "milestone": "M4",
+      "label": "Escalations",
+      "caveat_key": "m4_escalations",
+      "value": "1",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M4",
+        "column": "Escalations",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m4_live_calls",
+      "group": "build",
+      "milestone": "M4",
+      "label": "Live model calls",
+      "caveat_key": "m4_live_calls",
+      "value": "197",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M4",
+        "column": "Spend",
+        "pattern": "{num} live Sonnet 5.5 calls"
+      }
+    },
+    {
+      "id": "m5_issues_closed",
+      "group": "build",
+      "milestone": "M5",
+      "label": "Issues closed",
+      "caveat_key": "m5_issues",
+      "value": "1",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M5",
+        "column": "Issues closed",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m5_escalations",
+      "group": "build",
+      "milestone": "M5",
+      "label": "Escalations",
+      "caveat_key": "m5_escalations",
+      "value": "1",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M5",
+        "column": "Escalations",
+        "pattern": "^{num}"
+      }
+    },
+    {
+      "id": "m5_live_calls",
+      "group": "build",
+      "milestone": "M5",
+      "label": "Live model calls",
+      "caveat_key": "m5_live_calls",
+      "value": "0",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M5",
+        "column": "Spend",
+        "pattern": "{num} live model calls"
+      }
+    },
+    {
+      "id": "architect_time",
+      "group": "build",
+      "label": "Architect time across Gates 1–3 (M1–M4)",
+      "tag": "architect's figure",
+      "caveat_key": "architect_estimate",
+      "value": "~3 h",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M4",
+        "column": "Architect min",
+        "pattern": "^{text} in total across Gates 1–3"
+      }
+    },
+    {
+      "id": "api_spend",
+      "group": "build",
+      "label": "Total API spend for M1–M4",
+      "tag": "architect's figure",
+      "caveat_key": "architect_estimate",
+      "value": "$2.5",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M4",
+        "column": "Spend",
+        "pattern": "^{text} total API spend for M1–M4"
+      }
+    }
+  ]
+}
