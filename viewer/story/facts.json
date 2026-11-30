@@ -624,6 +624,21 @@
       }
     },
     {
+      "id": "gates_reviewed",
+      "group": "build",
+      "label": "Architect gate reviews across M1–M4",
+      "tag": "architect's figure",
+      "caveat_key": "architect_estimate",
+      "value": "3",
+      "source": "docs/HARNESS.md",
+      "locator": {
+        "section": "# Harness report",
+        "row": "M4",
+        "column": "Architect min",
+        "pattern": "across Gates 1–{num} (M1–M4)"
+      }
+    },
+    {
       "id": "architect_time",
       "group": "build",
       "label": "Architect time across Gates 1–3 (M1–M4)",

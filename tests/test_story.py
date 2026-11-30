@@ -339,3 +339,13 @@ def test_entry_with_a_bad_locator_fails(locator: object) -> None:
 def test_new_entry_without_source_in_facts_file_would_fail() -> None:
     """Appending an unsourced entry to facts.json is caught by the parametrised check."""
     assert entry_errors({"id": "new", "value": "16/19", "label": "Top-1 accuracy"})
+
+
+def test_build_summary_facts_are_tagged_architect_figures() -> None:
+    """S6.5 (#108): the "gates, ~3 h architect time, $2.5 total" line reads three facts, all from the M4 row of
+    docs/HARNESS.md and all tagged as the architect's figure."""
+    for fact_id in ("gates_reviewed", "architect_time", "api_spend"):
+        entry = _by_id(fact_id)
+        assert entry["source"] == HARNESS
+        assert entry["locator"]["row"] == "M4"
+        assert entry.get("tag") == ARCHITECT_TAG
