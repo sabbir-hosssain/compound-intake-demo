@@ -168,6 +168,97 @@ body.story { font-size: 16px; line-height: 1.55; background: var(--surface); }
 .does .card-s { border-left-color: var(--llm-line); }
 .never .card-s { border-left-color: var(--code); }
 
+/* 6 evidence tiles: copy in index.html, figures filled from facts.json by story.js */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.tile { max-width: none !important; display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.tile.simulated { border-style: dashed; border-color: #c5cbd4; }
+.tile-slice { margin: 0; font-size: 13px; color: var(--muted); }
+.tile-rows { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.tile-rows .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; }
+.tile-rows dt { font-size: 14px; color: var(--ink-2); }
+.tile-rows dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.tile-rows .row.sys dd .num { color: var(--code); }
+.tile-rows.runs { border-top: 1px solid var(--line-soft); padding-top: 8px; }
+.tile-rows.runs dt, .tile-rows.runs dd { font-size: 13px; color: var(--muted); }
+.num { font: 700 20px/1.2 var(--display); color: var(--ink); }
+.rate { font-weight: 600; color: var(--ink-2); }
+.ival { font: 12px var(--mono); color: var(--muted); }
+.bar { grid-column: 1 / -1; position: relative; display: block; height: 8px; border-radius: 4px; background: var(--line-soft); overflow: hidden; }
+.bar-ci { position: absolute; top: 0; bottom: 0; background: var(--code-line); opacity: .55; }
+.bar-fill { position: absolute; left: 0; top: 2px; height: 4px; border-radius: 2px; background: var(--code); }
+.row.base .bar-fill { background: var(--faint); }
+.row.base .bar-ci { background: #d5dae1; }
+.how { margin: 0; font-size: 14px; color: var(--ink-2); }
+.tile-src { margin: auto 0 0; font: 11px var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+[data-fact]:empty::before { content: "–"; color: var(--faint); }
+.motion #evidence:not(.in) .bar-fill { width: 0 !important; }
+.motion #evidence .bar-fill { transition: width .9s cubic-bezier(.2, .8, .3, 1) .3s; }
+
+/* 7 agent loop (static SVG in index.html; schematic) and milestones */
+.loop-area { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.loop-area > * + * { margin-top: 12px; }
+.loop-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.loop-controls:empty { display: none; }
+.loop-svg { display: block; width: 100%; height: auto; font-family: Inter, system-ui, sans-serif; }
+.loop-svg.tall { display: none; max-width: 360px; margin-left: auto; margin-right: auto; }
+.lnode rect { fill: var(--code-bg); stroke: var(--code-line); stroke-width: 1.5; }
+.lnode.human rect { fill: var(--human-bg); stroke: var(--human-line); }
+.lnode.ci rect { fill: #f6f7f9; stroke: #c5cbd4; }
+.lnode text { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.lnode .sub, .shield-g .sub { font-size: 11.5px; font-weight: 400; fill: var(--muted); }
+.larrow line { stroke: var(--ink-2); stroke-width: 1.5; }
+#loop-arrow path { fill: var(--ink-2); }
+.variant path { fill: none; stroke-width: 2; stroke-dasharray: 6 5; }
+.variant text { font-size: 12px; font-weight: 600; }
+.variant.fix path { stroke: var(--review); }
+.variant.fix text { fill: var(--review-ink); }
+.variant.esc path { stroke: var(--block); }
+.variant.esc text { fill: var(--block-ink); font-family: var(--mono); }
+.shield { fill: var(--block-bg); stroke: var(--block); stroke-width: 2; }
+.bounce { stroke: var(--block); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.shield-g text { font-size: 12.5px; font-weight: 600; fill: var(--block-ink); }
+.loop-svg .lnode, .loop-svg .larrow, .loop-svg .variant, .loop-svg .shield-g { transition: opacity .3s; }
+.loop-area[data-variant="fix"] .lnode:not(.ln-c):not(.ln-d):not(.ln-e),
+.loop-area[data-variant="fix"] .larrow:not(.la-c):not(.la-d),
+.loop-area[data-variant="fix"] .variant.esc, .loop-area[data-variant="fix"] .shield-g,
+.loop-area[data-variant="esc"] .lnode:not(.ln-a):not(.ln-c),
+.loop-area[data-variant="esc"] .larrow, .loop-area[data-variant="esc"] .variant.fix { opacity: .22; }
+.loop-area[data-variant="fix"] .variant.fix path, .loop-area[data-variant="esc"] .variant.esc path { animation: march 1.2s linear 2; }
+.loop-status { font-size: 14px; color: var(--ink-2); border-left: 3px solid var(--line); padding-left: 10px; }
+.loop-status:empty { display: none; }
+/* Entry: hidden until the section scrolls in, then each step appears in loop order. The animation only
+   runs until the last one ends (story.js then adds .loop-done), so a later variant switch can't replay it. */
+.motion #built:not(.in) .lnode, .motion #built:not(.in) .larrow, .motion #built:not(.in) .variant, .motion #built:not(.in) .shield-g { opacity: 0; }
+.motion #built.in:not(.loop-done) .lnode, .motion #built.in:not(.loop-done) .larrow,
+.motion #built.in:not(.loop-done) .variant, .motion #built.in:not(.loop-done) .shield-g { animation: lit .45s ease-out backwards; }
+.motion #built.in .ln-b, .motion #built.in .la-a { animation-delay: .3s; }
+.motion #built.in .ln-c, .motion #built.in .la-b { animation-delay: .6s; }
+.motion #built.in .ln-d, .motion #built.in .la-c, .motion #built.in .shield-g { animation-delay: .9s; }
+.motion #built.in .ln-e, .motion #built.in .la-d { animation-delay: 1.2s; }
+.motion #built.in .ln-f, .motion #built.in .la-e { animation-delay: 1.5s; }
+.motion #built.in .ln-g, .motion #built.in .la-f { animation-delay: 1.8s; }
+.motion #built.in .variant { animation-delay: 2.2s; }
+.motion #built.in .wide .bounce { animation: bounce-y .8s ease-in-out 1.2s 3; }
+.motion #built.in .tall .bounce { animation: bounce-x .8s ease-in-out 1.2s 3; }
+@keyframes lit { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bounce-y { 50% { transform: translateY(-14px); } }
+@keyframes bounce-x { 50% { transform: translateX(-12px); } }
+.timeline-title { margin-top: 28px !important; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.ms { max-width: none !important; position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--code-line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.ms-zero { border-top-color: var(--human-line); border-style: dashed solid solid; }
+.ms-name { font: 700 15px var(--mono); color: var(--ink); }
+.ms-what { color: var(--ink-2); }
+.ms-none { color: var(--muted); font-style: italic; }
+.ms-counts { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.ms-counts div { display: flex; justify-content: space-between; gap: 8px; }
+.ms-counts dt { color: var(--muted); }
+.ms-counts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.build-sum { border-left: 4px solid var(--human); padding: 6px 0 6px 14px; }
+.build-line { margin: 0; font: 600 clamp(19px, 2.6vw, 24px)/1.3 var(--display); color: var(--ink); }
+.build-tag { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.build-tag .tag { margin-right: 6px; }
+
 /* 8 limitations and links */
 .limits, .links { padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 .links-title { margin-top: 32px !important; }
@@ -188,6 +279,7 @@ body.story { font-size: 16px; line-height: 1.55; background: var(--surface); }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .gate-bar, .q, .q::after { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
   .pnode, .pnode rect, .tray-flag, .gate-panel, .pipe-svg .blocked, .pipe-svg .dash, .pipe-svg .stop, .pipe-svg .commit, .pipe-svg .commit-label { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+  .bar, .bar-fill, .lnode, .larrow, .variant, .variant path, .shield-g, .bounce { transform: none !important; transition: none !important; animation: none !important; }
 }
 
 @media (max-width: 820px) {
@@ -200,6 +292,9 @@ body.story { font-size: 16px; line-height: 1.55; background: var(--surface); }
   .gate { width: auto; flex-direction: row; justify-content: center; padding: 8px 0; }
   .gate-bar { width: 100%; max-width: 360px; height: 30px; }
   .motion #principle:not(.in) .gate-bar { transform: translateY(-80px); }
+  .loop-svg.wide { display: none; }
+  .loop-svg.tall { display: block; }
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .inner { padding: 0 16px; }

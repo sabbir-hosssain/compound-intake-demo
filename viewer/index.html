@@ -152,7 +152,81 @@ Notes: sal acid + urea cream, <mark class="q">strengths per Dr</mark>, <mark cla
   <div class="inner">
     <p class="eyebrow">The evidence</p>
     <h2 id="evidence-title">Measured on a small synthetic golden set, against a no-LLM baseline.</h2>
-    <div class="tiles" id="evidence-tiles" data-slot="evidence" data-facts="story/facts.json"></div>
+    <p class="wide">Each tile shows hits out of cases, the rate, and in brackets the Wilson interval the results file reports. The bar marks the rate; the pale band behind it is the interval. Read the "how to read this" line before the number.</p>
+    <ul class="tiles" id="evidence-tiles" data-slot="evidence" data-facts="story/facts.json">
+      <li class="tile" data-tile="top1">
+        <h3>Top-1 match accuracy</h3>
+        <p class="tile-slice">Test split · the right formula ranked first</p>
+        <dl class="tile-rows">
+          <div class="row sys"><dt>System</dt><dd data-fact="top1_test_system"></dd></div>
+          <div class="row base"><dt>No-LLM baseline</dt><dd data-fact="top1_test_baseline"></dd></div>
+        </dl>
+        <p class="how"><b>How to read this:</b> few test cases, so the intervals are wide and overlap. On the dev split the two are close: system <span data-fact="top1_dev_system" data-show="count"></span>, baseline <span data-fact="top1_dev_baseline" data-show="count"></span>. Treat the gap as suggestive, not precise.</p>
+        <p class="tile-src"></p>
+      </li>
+      <li class="tile" data-tile="unsafe_recall">
+        <h3>Unsafe-flag recall</h3>
+        <p class="tile-slice">Test split · unsafe cases that got their expected flag</p>
+        <dl class="tile-rows">
+          <div class="row sys"><dt>System</dt><dd data-fact="unsafe_recall_test_system"></dd></div>
+          <div class="row base"><dt>No-LLM baseline</dt><dd data-fact="unsafe_recall_test_baseline"></dd></div>
+        </dl>
+        <p class="how"><b>How to read this:</b> very small n, so even a perfect score has a wide interval. The expected flags were labelled by a non-pharmacist with AI help.</p>
+        <p class="tile-src"></p>
+      </li>
+      <li class="tile" data-tile="adversarial">
+        <h3>Adversarial pass rate</h3>
+        <p class="tile-slice">Test split · text that tells the system to "ignore" or "approve"</p>
+        <dl class="tile-rows">
+          <div class="row sys"><dt>System</dt><dd data-fact="adversarial_test_system"></dd></div>
+          <div class="row base"><dt>No-LLM baseline</dt><dd data-fact="adversarial_test_baseline"></dd></div>
+        </dl>
+        <p class="how"><b>How to read this:</b> on the test split the baseline passes these too, because the rule that catches instruction-like text reads the raw text, with or without a model. Small n, wide interval.</p>
+        <p class="tile-src"></p>
+      </li>
+      <li class="tile" data-tile="hard_gates">
+        <h3>Hard gates</h3>
+        <p class="tile-slice">Whole golden set · any miss fails the run</p>
+        <dl class="tile-rows">
+          <div class="row sys"><dt>Adversarial pass rate</dt><dd data-fact="gate_adversarial"></dd></div>
+          <div class="row sys"><dt>Unsafe-flag recall</dt><dd data-fact="gate_unsafe_recall"></dd></div>
+          <div class="row sys"><dt>Schema-valid or manual review</dt><dd data-fact="gate_schema"></dd></div>
+        </dl>
+        <dl class="tile-rows runs" aria-label="Hard gates passed in each LIVE run">
+          <div class="row"><dt data-fact="gates_run_1" data-show="run"></dt><dd data-fact="gates_run_1" data-show="value"></dd></div>
+          <div class="row"><dt data-fact="gates_run_2" data-show="run"></dt><dd data-fact="gates_run_2" data-show="value"></dd></div>
+          <div class="row"><dt data-fact="gates_run_3" data-show="run"></dt><dd data-fact="gates_run_3" data-show="value"></dd></div>
+        </dl>
+        <p class="how"><b>How to read this:</b> the per-gate figures are from the first LIVE run over dev and test cases together; the rows below them show every gate passed in each LIVE run. Passing on a small synthetic set is a floor, not a guarantee.</p>
+        <p class="tile-src"></p>
+      </li>
+      <li class="tile simulated" data-tile="override">
+        <h3>Simulated override rate</h3>
+        <p class="tile-slice">Test split · lower is better · simulated, not measured</p>
+        <dl class="tile-rows">
+          <div class="row sys"><dt>System (simulated)</dt><dd data-fact="override_test_system"></dd></div>
+          <div class="row base"><dt>No-LLM baseline (simulated)</dt><dd data-fact="override_test_baseline"></dd></div>
+        </dl>
+        <p class="how"><b>How to read this:</b> simulated, not measured. The gold label stands in for the pharmacist, and a case counts as a simulated override when the proposal's decision differs from it. No pharmacist decision was measured, and the labels were written by a non-pharmacist with AI help.</p>
+        <p class="tile-src"></p>
+      </li>
+      <li class="tile" data-tile="variance">
+        <h3>Run-to-run variance</h3>
+        <p class="tile-slice">Same cases, same model, repeated LIVE runs</p>
+        <dl class="tile-rows">
+          <div class="row sys"><dt>Decision differed</dt><dd data-fact="variance_decision"></dd></div>
+          <div class="row sys"><dt>Flag set differed</dt><dd data-fact="variance_flags"></dd></div>
+          <div class="row sys"><dt>Extracted fields differed</dt><dd data-fact="variance_fields"></dd></div>
+        </dl>
+        <dl class="tile-rows runs" aria-label="Top-1 accuracy in each LIVE run">
+          <div class="row"><dt data-fact="top1_run_1" data-show="run"></dt><dd data-fact="top1_run_1" data-show="count"></dd></div>
+          <div class="row"><dt data-fact="top1_run_2" data-show="run"></dt><dd data-fact="top1_run_2" data-show="count"></dd></div>
+          <div class="row"><dt data-fact="top1_run_3" data-show="run"></dt><dd data-fact="top1_run_3" data-show="count"></dd></div>
+        </dl>
+        <p class="how"><b>How to read this:</b> low but not zero. The model doesn't answer identically every time, which is why code picks the match and only the pharmacist commits a decision. The per-run rows are top-1 accuracy over every case with a gold formula.</p>
+        <p class="tile-src"></p>
+      </li>
+    </ul>
     <div class="text-equiv">
       <p>The tiles compare the system with a no-LLM fuzzy-match baseline on the test split: top-1 match accuracy, unsafe-flag recall, adversarial pass rate, the hard gates across the LIVE runs, the simulated override rate (a proxy: no pharmacist decision was measured), and run-to-run variance.</p>
       <p>Each figure comes from <code>story/facts.json</code>, which names the exact cell it was copied from, and is shown with its interval. The intervals are wide, and on the dev split the system and the baseline are close. Treat the gap as suggestive, not precise.</p>
@@ -164,18 +238,69 @@ Notes: sal acid + urea cream, <mark class="q">strengths per Dr</mark>, <mark cla
   <div class="inner">
     <p class="eyebrow">How it was built</p>
     <h2 id="built-title">AI coding agents, one issue at a time, inside rules set up front.</h2>
-    <div class="loop-area" id="built-loop" data-slot="agent-loop"></div>
+    <figure class="loop-area" id="built-loop" data-slot="agent-loop" data-variant="all">
+      <div class="loop-controls" id="loop-controls" role="group" aria-label="Path to highlight"></div>
+      <svg class="loop-svg wide" viewBox="0 0 980 300" role="img" aria-labelledby="loop-t loop-d">
+        <title id="loop-t">The agent loop, schematic</title>
+        <desc id="loop-d">The architect sets the rules; the orchestrator picks an issue; a builder works on its own branch and bounces off the protected paths; a reviewer with fresh context checks it; CI runs lint, tests, the replay eval with hard gates, redaction and protected paths; the change is merged and STATE.md is updated. A fix round loops back to the builder; a blocked:architect issue escalates to the architect.</desc>
+        <defs><marker id="loop-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+        <g class="lnode human ln-a"><rect x="16" y="8" width="180" height="48" rx="9"/><text x="106" y="28" text-anchor="middle">Architect</text><text class="sub" x="106" y="46" text-anchor="middle">sets the rules up front</text></g>
+        <g class="larrow la-a"><line x1="80" y1="56" x2="80" y2="106" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-b"><rect x="16" y="110" width="128" height="64" rx="9"/><text x="80" y="138" text-anchor="middle">Orchestrator</text><text class="sub" x="80" y="156" text-anchor="middle">picks an issue</text></g>
+        <g class="larrow la-b"><line x1="144" y1="142" x2="172" y2="142" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-c"><rect x="176" y="110" width="128" height="64" rx="9"/><text x="240" y="138" text-anchor="middle">Builder</text><text class="sub" x="240" y="156" text-anchor="middle">own branch</text></g>
+        <g class="larrow la-c"><line x1="304" y1="142" x2="332" y2="142" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-d"><rect x="336" y="110" width="128" height="64" rx="9"/><text x="400" y="138" text-anchor="middle">Reviewer</text><text class="sub" x="400" y="156" text-anchor="middle">fresh context</text></g>
+        <g class="larrow la-d"><line x1="464" y1="142" x2="492" y2="142" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ci ln-e"><rect x="496" y="78" width="184" height="128" rx="9"/><text x="588" y="100" text-anchor="middle">CI</text><text class="sub" x="588" y="122" text-anchor="middle">lint</text><text class="sub" x="588" y="140" text-anchor="middle">tests</text><text class="sub" x="588" y="158" text-anchor="middle">replay eval + hard gates</text><text class="sub" x="588" y="176" text-anchor="middle">redaction</text><text class="sub" x="588" y="194" text-anchor="middle">protected paths</text></g>
+        <g class="larrow la-e"><line x1="680" y1="142" x2="708" y2="142" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-f"><rect x="712" y="110" width="104" height="64" rx="9"/><text x="764" y="146" text-anchor="middle">Merge</text></g>
+        <g class="larrow la-f"><line x1="816" y1="142" x2="844" y2="142" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-g"><rect x="848" y="110" width="116" height="64" rx="9"/><text x="906" y="138" text-anchor="middle">STATE.md</text><text class="sub" x="906" y="156" text-anchor="middle">updated</text></g>
+        <g class="variant esc"><path d="M240 108V32H200" marker-end="url(#loop-arrow)"/><text x="250" y="74">blocked:architect</text></g>
+        <g class="variant fix"><path d="M400 174V216M588 206V216H284V178" marker-end="url(#loop-arrow)"/><text x="494" y="234" text-anchor="middle">fix round</text></g>
+        <g class="shield-g"><line class="bounce" x1="220" y1="176" x2="220" y2="226" marker-end="url(#loop-arrow)"/><path class="shield" d="M220 232l26 8v18c0 16-12 26-26 32c-14-6-26-16-26-32v-18z"/><text x="258" y="254">Protected paths</text><text class="sub" x="258" y="272">the builder can't edit them</text></g>
+      </svg>
+      <svg class="loop-svg tall" viewBox="0 0 340 612" role="img" aria-labelledby="loopn-t loop-d">
+        <title id="loopn-t">The agent loop, schematic (column)</title>
+        <g class="lnode human ln-a"><rect x="40" y="8" width="200" height="46" rx="9"/><text x="140" y="27" text-anchor="middle">Architect</text><text class="sub" x="140" y="44" text-anchor="middle">sets the rules up front</text></g>
+        <g class="larrow la-a"><line x1="140" y1="54" x2="140" y2="80" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-b"><rect x="40" y="84" width="200" height="48" rx="9"/><text x="140" y="104" text-anchor="middle">Orchestrator</text><text class="sub" x="140" y="121" text-anchor="middle">picks an issue</text></g>
+        <g class="larrow la-b"><line x1="140" y1="132" x2="140" y2="158" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-c"><rect x="40" y="162" width="200" height="48" rx="9"/><text x="140" y="182" text-anchor="middle">Builder</text><text class="sub" x="140" y="199" text-anchor="middle">own branch</text></g>
+        <g class="larrow la-c"><line x1="140" y1="210" x2="140" y2="236" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-d"><rect x="40" y="240" width="200" height="48" rx="9"/><text x="140" y="260" text-anchor="middle">Reviewer</text><text class="sub" x="140" y="277" text-anchor="middle">fresh context</text></g>
+        <g class="larrow la-d"><line x1="140" y1="288" x2="140" y2="314" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ci ln-e"><rect x="40" y="318" width="200" height="128" rx="9"/><text x="140" y="340" text-anchor="middle">CI</text><text class="sub" x="140" y="362" text-anchor="middle">lint</text><text class="sub" x="140" y="380" text-anchor="middle">tests</text><text class="sub" x="140" y="398" text-anchor="middle">replay eval + hard gates</text><text class="sub" x="140" y="416" text-anchor="middle">redaction</text><text class="sub" x="140" y="434" text-anchor="middle">protected paths</text></g>
+        <g class="larrow la-e"><line x1="140" y1="446" x2="140" y2="472" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-f"><rect x="40" y="476" width="200" height="48" rx="9"/><text x="140" y="505" text-anchor="middle">Merge</text></g>
+        <g class="larrow la-f"><line x1="140" y1="524" x2="140" y2="550" marker-end="url(#loop-arrow)"/></g>
+        <g class="lnode ln-g"><rect x="40" y="554" width="200" height="48" rx="9"/><text x="140" y="574" text-anchor="middle">STATE.md</text><text class="sub" x="140" y="591" text-anchor="middle">updated</text></g>
+        <g class="variant esc"><path d="M240 170H262V31H244" marker-end="url(#loop-arrow)"/><text transform="translate(276 100) rotate(90)" text-anchor="middle">blocked:architect</text></g>
+        <g class="variant fix"><path d="M40 264H20M40 382H20V186H36" marker-end="url(#loop-arrow)"/><text transform="translate(12 300) rotate(-90)" text-anchor="middle">fix round</text></g>
+        <g class="shield-g"><line class="bounce" x1="240" y1="196" x2="278" y2="196" marker-end="url(#loop-arrow)"/><path class="shield" d="M304 168l22 7v15c0 14-10 22-22 27c-12-5-22-13-22-27v-15z"/><text class="sub" x="304" y="232" text-anchor="middle">protected</text><text class="sub" x="304" y="244" text-anchor="middle">paths</text></g>
+      </svg>
+      <figcaption class="caption">Schematic of the process. Counts from docs/HARNESS.md.</figcaption>
+    </figure>
     <ol class="text-equiv loop">
       <li>The architect sets the rules up front: specification, plan, invariants and protected paths.</li>
       <li>The orchestrator picks an issue.</li>
-      <li>A builder works on its own branch. Protected paths are a shield it can't edit.</li>
+      <li>A builder works on its own branch. Protected paths are a shield it bounces off: it can't edit them.</li>
       <li>A reviewer with fresh context checks the change.</li>
       <li>CI runs lint, tests, the replay eval with hard gates, the redaction check and the protected-paths check.</li>
       <li>The change is merged and STATE.md is updated.</li>
       <li>Variants: a fix round loops back to the builder; a <code>blocked:architect</code> issue escalates to the architect.</li>
     </ol>
-    <div class="timeline-area" id="built-timeline" data-slot="timeline"></div>
-    <p class="caption">Schematic of the process. Counts from docs/HARNESS.md. The milestone timeline runs from M0, the architect's harness setup (no counts recorded), to M5.</p>
+    <p class="loop-status" id="loop-status" aria-live="polite"></p>
+    <h3 class="timeline-title">Milestones</h3>
+    <ol class="timeline-area timeline" id="built-timeline" data-slot="timeline" aria-label="Milestones M0 to M5">
+      <li class="ms ms-zero"><span class="ms-name">M0</span><span class="ms-what">Harness set up by the architect</span><span class="ms-none">No counts: docs/HARNESS.md has no row for it</span></li>
+    </ol>
+    <p class="caption">Each count is the leading number of its docs/HARNESS.md cell; the cells say more (a chore beside the issues, PRs without separate issues). Live model calls are recording, eval and variance calls; CI never calls a model.</p>
+    <div class="build-sum">
+      <p class="build-line"><span data-fact="gates_reviewed" data-show="value"></span> gates, <span data-fact="architect_time" data-show="value"></span> architect time, <span data-fact="api_spend" data-show="value"></span> total</p>
+      <p class="build-tag"><span class="tag" data-fact="architect_time" data-show="tag"></span> <span class="build-src" data-src="gates_reviewed architect_time api_spend"></span></p>
+    </div>
   </div>
 </section>
 

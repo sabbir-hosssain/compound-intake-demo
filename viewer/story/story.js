@@ -51,7 +51,7 @@
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c];
     });
   }
   function kindClass(kind) { return "k-" + String(kind).toLowerCase(); }
@@ -290,6 +290,150 @@
     if (pipe.body && pipe.traces.length) buildView(true);
   }
 
+  // --- 6 evidence, 7 build: every figure comes from story/facts.json --------------------------------
+  // index.html holds the copy and marks each slot with data-fact="<id>"; data-show picks what to print
+  // (default: count, rate, interval and a bar). This code writes no number of its own: tests check that no
+  // digit in this file can reach the page as text. Milestones are the "build" facts that name one.
+
+  var facts = {};
+  function fact(id) { return facts[id]; }
+
+  function sectionName(locator) {
+    return String(locator.section).replace(/^#+\s*/, "").replace(/\s*\(.*\)\s*$/, "");
+  }
+
+  // Decorative: the rate as a bar, the interval as a pale band behind it. The numbers are in the text.
+  function bar(f) {
+    var track = document.createElement("span"), band = document.createElement("span"), fill = document.createElement("span");
+    track.className = "bar";
+    track.setAttribute("aria-hidden", "true");
+    band.className = "bar-ci";
+    fill.className = "bar-fill";
+    var ci = /^\[(\d+)–(\d+)\]$/.exec(f.interval || "");
+    if (ci) {
+      band.style.left = ci[1] + "%";
+      band.style.width = (ci[2] - ci[1]) + "%";
+    }
+    fill.style.width = parseFloat(f.rate) + "%";
+    track.appendChild(band);
+    track.appendChild(fill);
+    return track;
+  }
+
+  function renderFact(el, f, show) {
+    if (!f) return;
+    if (show === "count") el.textContent = f.count || f.value;
+    else if (show === "value") el.textContent = f.value;
+    else if (show === "tag") el.textContent = f.tag || "";
+    else if (show === "run") el.textContent = "LIVE run " + f.locator.row;
+    else {
+      el.innerHTML = '<span class="num">' + esc(f.count || f.value) + "</span>" +
+        (f.rate ? ' <span class="rate">' + esc(f.rate) + "</span>" : "") +
+        (f.interval ? ' <span class="ival">' + esc(f.interval) + "</span>" : "");
+      if (f.rate) el.appendChild(bar(f));
+    }
+  }
+
+  function tileSources(list) {
+    var parts = [];
+    list.forEach(function (f) {
+      var part = f.source + " · " + sectionName(f.locator);
+      if (parts.indexOf(part) < 0) parts.push(part);
+    });
+    return "Source: " + parts.join("; ");
+  }
+
+  function cellSources(list) {
+    var groups = {}, order = [];
+    list.forEach(function (f) {
+      var key = f.source + ", row " + f.locator.row;
+      if (!groups[key]) { groups[key] = []; order.push(key); }
+      if (groups[key].indexOf(f.locator.column) < 0) groups[key].push(f.locator.column);
+    });
+    return "Source: " + order.map(function (k) { return k + " (" + groups[k].join(", ") + ")"; }).join("; ");
+  }
+
+  function renderTimeline(list) {
+    var ol = document.getElementById("built-timeline");
+    if (!ol) return;
+    var byMilestone = {}, order = [];
+    list.forEach(function (f) {
+      if (f.group !== "build" || !f.milestone) return;
+      if (!byMilestone[f.milestone]) { byMilestone[f.milestone] = []; order.push(f.milestone); }
+      byMilestone[f.milestone].push(f);
+    });
+    order.forEach(function (name) {
+      var li = document.createElement("li");
+      li.className = "ms";
+      li.innerHTML = '<span class="ms-name">' + esc(name) + '</span><dl class="ms-counts">' +
+        byMilestone[name].map(function (f) {
+          return "<div><dt>" + esc(f.label) + "</dt><dd>" + esc(f.value) + "</dd></div>";
+        }).join("") + "</dl>";
+      ol.appendChild(li);
+    });
+  }
+
+  function present(list) { return list.filter(function (f) { return !!f; }); }
+
+  function initFacts() {
+    var tiles = document.getElementById("evidence-tiles");
+    if (!tiles) return;
+    fetch("story/facts.json").then(getJson).then(function (data) {
+      data.facts.forEach(function (f) { facts[f.id] = f; });
+      document.querySelectorAll("[data-fact]").forEach(function (el) {
+        renderFact(el, fact(el.getAttribute("data-fact")), el.getAttribute("data-show"));
+      });
+      document.querySelectorAll(".tile").forEach(function (tile) {
+        var src = tile.querySelector(".tile-src");
+        var shown = [].map.call(tile.querySelectorAll("dd[data-fact]"), function (el) { return fact(el.getAttribute("data-fact")); });
+        if (src) src.textContent = tileSources(present(shown));
+      });
+      document.querySelectorAll("[data-src]").forEach(function (el) {
+        el.textContent = cellSources(present(el.getAttribute("data-src").split(" ").map(fact)));
+      });
+      renderTimeline(data.facts);
+    }).catch(function () {
+      var note = document.createElement("p");
+      note.className = "caption";
+      note.textContent = "The figures come from story/facts.json, which could not be loaded here. The text below still says what each tile measures.";
+      tiles.parentNode.insertBefore(note, tiles);
+    });
+  }
+
+  // The agent loop (section 7) is static SVG in index.html, drawn in its final state; CSS animates it once
+  // the section scrolls in. These buttons only pick which path to highlight.
+  var LOOP_VARIANTS = [
+    { key: "all", label: "Whole loop", say: "The whole loop: architect, orchestrator, builder, reviewer, CI, merge, STATE.md." },
+    { key: "fix", label: "Fix round", say: "Fix round: the reviewer or CI sends the change back to the builder, who fixes it on the same branch." },
+    { key: "esc", label: "blocked:architect", say: "Escalation: the builder stops and the issue is labelled blocked:architect, for example when the fix needs a protected path." },
+  ];
+
+  function initLoop() {
+    var fig = document.getElementById("built-loop"), bar = document.getElementById("loop-controls");
+    var status = document.getElementById("loop-status");
+    if (!fig || !bar) return;
+    var section = document.getElementById("built");
+    fig.addEventListener("animationend", function (e) {
+      var cls = e.target.classList;
+      if (section && cls && cls.contains("variant")) section.classList.add("loop-done");
+    });
+    var buttons = [];
+    LOOP_VARIANTS.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "seg-btn";
+      b.textContent = v.label;
+      b.setAttribute("aria-pressed", v.key === fig.getAttribute("data-variant") ? "true" : "false");
+      b.addEventListener("click", function () {
+        fig.setAttribute("data-variant", v.key);
+        buttons.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        if (status) status.textContent = v.say;
+      });
+      buttons.push(b);
+      bar.appendChild(b);
+    });
+  }
+
   // --- scroll triggers ------------------------------------------------------------------------------
 
   function onEnter(el) {
@@ -303,6 +447,8 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initPipeline();
+    initFacts();
+    initLoop();
     if (!motion) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
