@@ -86,6 +86,19 @@ Milestone → epic → story. Each **story becomes one GitHub issue**, with its 
 
 ---
 
+## M6 — Explainer page (added after M5)  ·  Gate M6: visual review
+A top-level page on the Pages site that a non-technical visitor understands in about two minutes: the problem, the principle (the gate goes where the irreversibility is), the pipeline animated from the committed traces, the evidence with its caveats, and how the agents built it. Architect decisions E1–E10 (2026-11-29) are copied into each issue. Plain HTML/CSS/JS as ADR-0004; ADR-0005 is drafted by S6.1 for the architect.
+- **S6.1 Move replay + ADR-0005 draft** (code, S). `viewer/index.html` → `viewer/replay.html`; tests re-pointed with assertions unchanged; a placeholder `index.html` links to the replay so the live root never 404s; ADR-0005 drafted as an issue comment → `blocked:architect`. *AC:* replay works at `/replay.html`; all tests pass.
+- **S6.2 Facts + test** (code, S, dep S6.1). `viewer/story/facts.json`, one source file and row/cell per value; `tests/test_story.py` re-derives each from `results/2026-11-26.md` and `docs/HARNESS.md`. *AC:* a one-character change to any value fails a test.
+- **S6.3 Explainer structure** (code, M, dep S6.2). `viewer/index.html` sections 1–3, 5, 8, `viewer/story/story.css`; honesty lines, links, reduced-motion baseline. *AC:* honesty and no-network tests apply to the new page.
+- **S6.4 Pipeline animation** (code, M, dep S6.3). Section 4 from `traces/clean.json` and `traces/unsafe.json`; flag tray; blocked model→record arrow; BLOCK → CONFIRM disabled. *AC:* no hard-coded flag IDs or stage lists in `story.js` (tested).
+- **S6.5 Evidence + build** (code, M, dep S6.4). Sections 6–7 from `facts.json`: stat tiles, schematic agent-loop animation, M0–M5 timeline. *AC:* no number literals in `story.js`/`index.html` beyond layout values (tested).
+- **S6.6 README + docs** (code, S, dep S6.5). README line under the credit block and a "Replay viewer" link in "See it run"; `viewer/README.md` "Explainer"; DECISIONS-LOG. *AC:* `tests/test_readme.py` passes unchanged.
+
+**M6 exit:** on `main`, `make viewer` serves the explainer at `/` and the replay at `/replay.html`; tests, ruff, REPLAY `--enforce-gates` and the redaction check pass; 0 live model calls. Then Gate M6 (architect visual review).
+
+---
+
 ## Issue template (used for every story)
 ```
 Title: [S1.5] Extraction v1
