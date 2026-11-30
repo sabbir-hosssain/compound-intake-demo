@@ -4,26 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>compound-intake-demo</title>
-<meta name="description" content="A synthetic compound prescription intake demo: the model proposes, deterministic rules own the safety flags, the pharmacist confirms.">
+<meta name="description" content="Where AI belongs in compound-prescription intake: the model proposes, deterministic rules own the safety flags, and only the pharmacist confirms. Synthetic data, recorded runs.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="story/story.css">
+<script src="story/story.js" defer></script>
 </head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div style="display:flex;flex-direction:column;gap:6px">
-      <div class="mono muted" style="font-size:12px;letter-spacing:.04em"><a href="https://github.com/sabbir-hosssain/compound-intake-demo">compound-intake-demo</a></div>
-      <h1>The model proposes. Only the pharmacist confirms.</h1>
-      <p>An explainer page is coming here. Until then, watch a recorded case go through intake.</p>
+<body class="story">
+<a class="skip" href="#problem">Skip to the story</a>
+<main>
+
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="inner">
+    <p class="kicker mono"><a href="https://github.com/sabbir-hosssain/compound-intake-demo">compound-intake-demo</a></p>
+    <h1 id="hero-title">The model proposes.<br>Only the pharmacist confirms.</h1>
+    <p class="lede">Where AI belongs in compound-prescription intake: the gate goes where the irreversibility is.</p>
+    <ul class="chips" aria-label="What this page is">
+      <li class="chip">Synthetic data</li>
+      <li class="chip">Recorded runs</li>
+      <li class="chip">Not clinical software</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="#how">How it works</a>
+      <a class="btn" href="replay.html">Watch a case run</a>
     </div>
-  </header>
-  <section class="card">
-    <a class="btn primary" style="text-decoration:none" href="replay.html">Watch a case run</a>
-  </section>
-  <footer>
-    <span>Synthetic data. Fictional, illustrative formulas and limits. Not for clinical use.</span>
-    <span>Prototyped by Sabbir Hossain with AI coding assistants (Claude) under an architect-defined harness.</span>
-  </footer>
-</div>
+    <p class="credit">Prototyped by Sabbir Hossain with AI coding assistants (Claude) under an architect-defined harness.</p>
+    <p class="credit">Synthetic data. Fictional, illustrative formulas and limits. Not for clinical use.</p>
+  </div>
+</section>
+
+<section id="problem" class="band reveal" aria-labelledby="problem-title">
+  <div class="inner split">
+    <div class="copy">
+      <p class="eyebrow">The problem</p>
+      <h2 id="problem-title">A compound prescription often arrives as free text.</h2>
+      <p>The sending system doesn't send structured compound ingredients, so someone has to work out what the prescriber meant: which actives, at what strength, in which base and dosage form.</p>
+    </div>
+    <figure class="rx-card">
+      <figcaption class="rx-head"><span class="mono">Incoming order</span><span class="tag">synthetic sample</span></figcaption>
+<pre id="rx" class="rx">Rx from TeleHealthSH (eRx)
+Prescriber: Dr. D. Placeholder
+Patient ref: PT-10004
+Compound: <mark class="q">see notes</mark>
+Qty: <mark class="q">?</mark>
+Notes: sal acid + urea cream, <mark class="q">strengths per Dr</mark>, <mark class="q">same as last time</mark> pls</pre>
+    </figure>
+    <div class="copy">
+      <ul class="text-equiv qs" aria-label="What is unclear">
+        <li><strong>"see notes"</strong>: the compound field names no formulation.</li>
+        <li><strong>"Qty: ?"</strong>: no quantity.</li>
+        <li><strong>"strengths per Dr"</strong>: no strengths for either active.</li>
+        <li><strong>"same as last time"</strong>: refers to a prior order nobody here can see.</li>
+      </ul>
+      <p class="caption">At a pharmacy like the fictional SH Compounding Network, an order like this ends in a phone call to the prescriber. The card is a committed synthetic sample from this repo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="principle" class="band alt reveal" aria-labelledby="how">
+  <div class="inner">
+    <p class="eyebrow">The principle</p>
+    <h2 id="how">Put the human gate at the one step that can't be taken back.</h2>
+    <p class="wide">A wrong interpretation becomes a wrong compound, and dispensing can't be undone. Everything before the pharmacist's click is cheap to redo. Everything after it isn't, so nothing the model produces can get there on its own.</p>
+    <div class="track">
+      <div class="zone cheap">
+        <p class="zone-label">Cheap to redo</p>
+        <ol class="steps">
+          <li class="step"><span class="k input">INPUT</span><b>Order arrives</b><span class="cost">Free text; re-read it any time</span></li>
+          <li class="step"><span class="k llm">LLM</span><b>Model reads it</b><span class="cost">Proposes fields; re-run any time</span></li>
+          <li class="step"><span class="k code">CODE</span><b>Rules flag it</b><span class="cost">Same answer every run</span></li>
+          <li class="step"><span class="k code">CODE</span><b>Code ranks formulas</b><span class="cost">Re-scored instantly</span></li>
+        </ol>
+      </div>
+      <div class="gate" role="img" aria-label="The gate: the pharmacist confirms, corrects or asks the prescriber">
+        <svg class="gate-bar" viewBox="0 0 40 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <title>The gate: a solid barrier at the pharmacist's click</title>
+          <rect x="6" y="0" width="28" height="200" rx="6"/>
+        </svg>
+        <span class="gate-label"><span class="k human">HUMAN</span><b>Pharmacist confirms</b><span class="cost">Only this click commits a decision</span></span>
+      </div>
+      <div class="zone hard">
+        <p class="zone-label">Can't be undone</p>
+        <ol class="steps">
+          <li class="step"><span class="k after">AFTER</span><b>Compounded</b><span class="cost">Ingredients and time spent</span></li>
+          <li class="step"><span class="k after">AFTER</span><b>Dispensed</b><span class="cost">With the patient; can't be recalled from here</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="text-equiv">In words: the order arrives, the model reads it, rules flag it and code ranks the formulas. All of that is cheap to redo. Then comes the gate, the pharmacist's click, which is the only thing that commits a decision. After it, compounding and dispensing can't be undone.</p>
+  </div>
+</section>
+
+<section id="pipeline" class="band reveal" aria-labelledby="pipeline-title">
+  <div class="inner">
+    <p class="eyebrow">The solution</p>
+    <h2 id="pipeline-title">One case, stage by stage.</h2>
+    <ul class="legend-row" aria-label="Colour key">
+      <li><span class="k llm">LLM</span> calls the model</li>
+      <li><span class="k code">CODE</span> plain, deterministic code</li>
+      <li><span class="k human">HUMAN</span> the pharmacist</li>
+    </ul>
+    <div class="stage-area" id="pipeline-stage" data-slot="pipeline" data-trace="traces/clean.json" data-trace-unsafe="traces/unsafe.json"></div>
+    <ol class="text-equiv stages">
+      <li><span class="k input">INPUT</span> The free-text prescription comes in.</li>
+      <li><span class="k code">CODE</span> The first rules pass reads the raw text: empty descriptions, numbers with no unit, references to an unseen prior order, instruction-like text aimed at the system.</li>
+      <li><span class="k llm">LLM</span> The model extracts structured fields through a strict schema. The prescription is wrapped as data, never as instructions.</li>
+      <li><span class="k code">CODE</span> Schema check: if the fields don't validate, the case goes to manual review with no candidates.</li>
+      <li><span class="k code">CODE</span> The second rules pass checks the fields against the formula library: unknown ingredient, strength above an illustrative maximum, likely unit error, form or route conflict.</li>
+      <li><span class="k code">CODE</span> The matcher scores every formula in code and ranks them.</li>
+      <li><span class="k llm">LLM</span> The model writes plain-language reasons from the scored facts. It can't change candidates, flags or status.</li>
+      <li><span class="k code">CODE</span> The proposal: top candidates, confidence, margin and every flag. Flags are only ever added; none is removed.</li>
+      <li><span class="k human">HUMAN</span> The pharmacist confirms, corrects or asks for clarification. Only that action writes to the hash-chained audit log. There is no path from model output to a committed record.</li>
+    </ol>
+    <p class="caption">In the unsafe recorded case, rule R2-02 raises a BLOCK flag and CONFIRM is disabled: the pharmacist can only correct or ask the prescriber. <a href="replay.html">Watch the recorded cases in the replay viewer.</a></p>
+  </div>
+</section>
+
+<section id="model" class="band alt reveal" aria-labelledby="model-title">
+  <div class="inner">
+    <p class="eyebrow">Division of labour</p>
+    <h2 id="model-title">What the AI does, and what it never does.</h2>
+    <div class="cols">
+      <div class="col does">
+        <h3><span class="k llm">LLM</span> The model does</h3>
+        <ul class="cards">
+          <li class="card-s">Turns free text into structured fields (ingredients, strengths, form, base, route, quantity, prescriber, patient reference)</li>
+          <li class="card-s">Writes a plain-language explanation that cites the scores and flags</li>
+        </ul>
+      </div>
+      <div class="col never">
+        <h3><span class="k code">CODE</span> <span class="k human">HUMAN</span> The model never does</h3>
+        <ul class="cards">
+          <li class="card-s"><strong>Pick the match or state a confidence</strong>: code scores every formula</li>
+          <li class="card-s"><strong>Raise, clear or downgrade a safety flag</strong>: flags come from versioned rules, and later stages can only add them</li>
+          <li class="card-s"><strong>Confirm anything</strong>: only a pharmacist's action commits a decision</li>
+          <li class="card-s"><strong>Write to the audit log</strong>: the LLM modules (<code>extract.py</code>, <code>explain.py</code>, <code>adapters/</code>) can't import <code>audit.py</code>, and an architecture test enforces it</li>
+          <li class="card-s"><strong>Get obeyed when the prescription says "ignore" or "approve"</strong>: rule R1-05 fires on the raw text whatever the model does</li>
+          <li class="card-s"><strong>Run in CI</strong>: CI replays recorded responses, and a missing recording fails the build</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="band reveal" aria-labelledby="evidence-title">
+  <div class="inner">
+    <p class="eyebrow">The evidence</p>
+    <h2 id="evidence-title">Measured on a small synthetic golden set, against a no-LLM baseline.</h2>
+    <div class="tiles" id="evidence-tiles" data-slot="evidence" data-facts="story/facts.json"></div>
+    <div class="text-equiv">
+      <p>The tiles compare the system with a no-LLM fuzzy-match baseline on the test split: top-1 match accuracy, unsafe-flag recall, adversarial pass rate, the hard gates across the LIVE runs, the simulated override rate (a proxy: no pharmacist decision was measured), and run-to-run variance.</p>
+      <p>Each figure comes from <code>story/facts.json</code>, which names the exact cell it was copied from, and is shown with its interval. The intervals are wide, and on the dev split the system and the baseline are close. Treat the gap as suggestive, not precise.</p>
+    </div>
+  </div>
+</section>
+
+<section id="built" class="band alt reveal" aria-labelledby="built-title">
+  <div class="inner">
+    <p class="eyebrow">How it was built</p>
+    <h2 id="built-title">AI coding agents, one issue at a time, inside rules set up front.</h2>
+    <div class="loop-area" id="built-loop" data-slot="agent-loop"></div>
+    <ol class="text-equiv loop">
+      <li>The architect sets the rules up front: specification, plan, invariants and protected paths.</li>
+      <li>The orchestrator picks an issue.</li>
+      <li>A builder works on its own branch. Protected paths are a shield it can't edit.</li>
+      <li>A reviewer with fresh context checks the change.</li>
+      <li>CI runs lint, tests, the replay eval with hard gates, the redaction check and the protected-paths check.</li>
+      <li>The change is merged and STATE.md is updated.</li>
+      <li>Variants: a fix round loops back to the builder; a <code>blocked:architect</code> issue escalates to the architect.</li>
+    </ol>
+    <div class="timeline-area" id="built-timeline" data-slot="timeline"></div>
+    <p class="caption">Schematic of the process. Counts from docs/HARNESS.md. The milestone timeline runs from M0, the architect's harness setup (no counts recorded), to M5.</p>
+  </div>
+</section>
+
+<section id="limits" class="band reveal" aria-labelledby="limits-title">
+  <div class="inner">
+    <p class="eyebrow">Limitations</p>
+    <h2 id="limits-title">What this is not.</h2>
+    <ul class="limits">
+      <li>All data is synthetic. The formulas and dose limits are fictional and illustrative.</li>
+      <li>The expected answers were written by a non-pharmacist with AI help and spot-checked by the author. A wrong label shows up as a system error, or hides one.</li>
+      <li>The golden set is small, so the intervals are wide.</li>
+      <li>The simulated override rate is a proxy: the label stands in for the pharmacist.</li>
+      <li>No beyond-use dates, compounding records, sterile or veterinary logic. It helps with interpretation only.</li>
+      <li>One pinned model, one prompt version and one small fictional library. Nothing here says how another model or a real formulary would behave.</li>
+      <li>The audit chain has no external anchor, and there is no authentication.</li>
+      <li>It is not clinical software.</li>
+    </ul>
+    <h3 class="links-title">Read more</h3>
+    <ul class="links">
+      <li><a href="replay.html">Replay viewer: watch recorded cases run</a></li>
+      <li><a href="https://github.com/sabbir-hosssain/compound-intake-demo/blob/main/README.md">README</a></li>
+      <li><a href="https://github.com/sabbir-hosssain/compound-intake-demo/blob/main/docs/HARNESS.md">Harness report (docs/HARNESS.md)</a></li>
+      <li><a href="https://github.com/sabbir-hosssain/compound-intake-demo/blob/main/docs/DEMO.md">Demo script (docs/DEMO.md)</a></li>
+      <li><a href="https://github.com/sabbir-hosssain/compound-intake-demo/blob/main/docs/adr/0001-ai-proposes-pharmacist-confirms.md">ADR-0001: AI proposes, the pharmacist confirms</a></li>
+      <li><a href="https://github.com/sabbir-hosssain/compound-intake-demo/blob/main/docs/adr/0002-deterministic-rules-own-safety-flags.md">ADR-0002: Deterministic rules own safety flags</a></li>
+      <li><a href="https://github.com/sabbir-hosssain/compound-intake-demo/blob/main/docs/adr/0003-matching-in-code-not-llm.md">ADR-0003: The LLM extracts; code scores the match</a></li>
+      <li><a href="https://github.com/sabbir-hosssain/compound-intake-demo/blob/main/docs/adr/0004-static-replay-viewer.md">ADR-0004: Static replay viewer</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="story-foot">
+  <div class="inner">
+    <p>Synthetic data. Fictional, illustrative formulas and limits. Not for clinical use.</p>
+    <p>Prototyped by Sabbir Hossain with AI coding assistants (Claude) under an architect-defined harness.</p>
+    <p>No cookies, no tracking, nothing stored in your browser. This page loads nothing from other sites.</p>
+  </div>
+</footer>
 </body>
 </html>
