@@ -20,10 +20,10 @@ and ends at the pharmacist's review. It has no backend, makes no model calls and
 ## Run it locally
 
 ```sh
-make viewer        # regenerates the traces (REPLAY), then serves viewer/ on http://localhost:8000
+make viewer        # regenerates the traces (REPLAY), then serves viewer/; the replay is at http://localhost:8000/replay.html
 ```
 
-Opening `index.html` straight from disk won't load the traces (browsers block local `fetch`).
+Opening `replay.html` straight from disk won't load the traces (browsers block local `fetch`).
 
 ## Change it
 

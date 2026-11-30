@@ -116,7 +116,7 @@ def test_trace_command_writes_only_the_out_dir(tmp_path: Path, monkeypatch: pyte
 
 
 def test_viewer_carries_the_honesty_lines() -> None:
-    html = (VIEWER / "index.html").read_text(encoding="utf-8")
+    html = (VIEWER / "replay.html").read_text(encoding="utf-8")
     for line in (
         CREDIT,
         "Synthetic data",
@@ -128,10 +128,18 @@ def test_viewer_carries_the_honesty_lines() -> None:
 
 
 def test_viewer_makes_no_network_calls_except_traces() -> None:
-    html = (VIEWER / "index.html").read_text(encoding="utf-8")
+    html = (VIEWER / "replay.html").read_text(encoding="utf-8")
     assert "https://fonts." not in html and "<script src=\"http" not in html
     js = (VIEWER / "app.js").read_text(encoding="utf-8")
     fetches = [part.split(")")[0] for part in js.split("fetch(")[1:]]
     assert fetches == ['"traces/index.json"', "`traces/${s.file}`"]
     for marker in ("XMLHttpRequest", "sendBeacon", "WebSocket", "localStorage", "api.anthropic"):
         assert marker not in js, marker
+
+
+def test_pages_root_carries_the_honesty_lines_and_links_the_replay() -> None:
+    html = (VIEWER / "index.html").read_text(encoding="utf-8")
+    for line in (CREDIT, "Synthetic data", "Not for clinical use"):
+        assert line in html, line
+    assert 'href="replay.html"' in html
+    assert "https://fonts." not in html and "<script src=\"http" not in html
