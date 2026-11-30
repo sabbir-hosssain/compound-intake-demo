@@ -8,6 +8,7 @@ Fix a failure by running `make traces` and committing the result, never by editi
 import ast
 import json
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -143,3 +144,31 @@ def test_pages_root_carries_the_honesty_lines_and_links_the_replay() -> None:
         assert line in html, line
     assert 'href="replay.html"' in html
     assert "https://fonts." not in html and "<script src=\"http" not in html
+
+
+# --- S6.4: the stage list the explainer animates ---------------------------------------------------
+
+
+def test_every_trace_carries_the_nine_stage_pipeline_in_run_order(traces: dict[str, dict]) -> None:
+    for name, data in traces.items():
+        pipeline = data["pipeline"]
+        assert pipeline == trace.PIPELINE, name
+        keys = [s["key"] for s in pipeline]
+        assert len(keys) == 9 and len(set(keys)) == 9
+        assert keys.index("pass1") < keys.index("extract") < keys.index("pass2") < keys.index("match")
+        assert keys.index("match") < keys.index("explain")
+        assert {s["kind"] for s in pipeline} == {"INPUT", "CODE", "LLM", "HUMAN"}
+        assert [s["kind"] for s in pipeline].count("HUMAN") == 1 and pipeline[-1]["kind"] == "HUMAN"
+
+
+def test_flag_stages_in_the_pipeline_point_at_stage_entries(traces: dict[str, dict]) -> None:
+    for data in traces.values():
+        keys = [s["key"] for s in data["pipeline"]]
+        assert set(data["stages"]) <= set(keys), "every stage entry has a place in the pipeline"
+        assert [k for k in keys if "flags" in data["stages"].get(k, {})] == ["pass1", "pass2", "match"]
+
+
+def test_pipeline_names_and_kinds_match_the_replay_viewer() -> None:
+    js = (VIEWER / "app.js").read_text(encoding="utf-8")
+    shown = re.findall(r'\{ name: "([^"]+)", kind: "([A-Z]+)"', js)
+    assert shown == [(s["name"], s["kind"]) for s in trace.PIPELINE]

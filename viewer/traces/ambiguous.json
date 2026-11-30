@@ -2,6 +2,53 @@
   "generated_by": "intake trace",
   "illustrative": true,
   "mode": "REPLAY",
+  "pipeline": [
+    {
+      "key": "intake",
+      "kind": "INPUT",
+      "name": "Intake"
+    },
+    {
+      "key": "pass1",
+      "kind": "CODE",
+      "name": "Rules pass 1"
+    },
+    {
+      "key": "extract",
+      "kind": "LLM",
+      "name": "LLM extract"
+    },
+    {
+      "key": "schema",
+      "kind": "CODE",
+      "name": "Schema validation"
+    },
+    {
+      "key": "pass2",
+      "kind": "CODE",
+      "name": "Rules pass 2"
+    },
+    {
+      "key": "match",
+      "kind": "CODE",
+      "name": "Matcher"
+    },
+    {
+      "key": "explain",
+      "kind": "LLM",
+      "name": "LLM explain"
+    },
+    {
+      "key": "proposal",
+      "kind": "CODE",
+      "name": "Proposal"
+    },
+    {
+      "key": "review",
+      "kind": "HUMAN",
+      "name": "Pharmacist review"
+    }
+  ],
   "proposal": {
     "confidence": 0.753125,
     "flags": [
@@ -284,5 +331,5 @@
       "skipped": false
     }
   },
-  "trace_version": 1
+  "trace_version": 2
 }

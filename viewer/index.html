@@ -114,8 +114,9 @@ Notes: sal acid + urea cream, <mark class="q">strengths per Dr</mark>, <mark cla
       <li><span class="k code">CODE</span> The matcher scores every formula in code and ranks them.</li>
       <li><span class="k llm">LLM</span> The model writes plain-language reasons from the scored facts. It can't change candidates, flags or status.</li>
       <li><span class="k code">CODE</span> The proposal: top candidates, confidence, margin and every flag. Flags are only ever added; none is removed.</li>
-      <li><span class="k human">HUMAN</span> The pharmacist confirms, corrects or asks for clarification. Only that action writes to the hash-chained audit log. There is no path from model output to a committed record.</li>
+      <li><span class="k human">HUMAN</span> The pharmacist confirms, corrects or asks for clarification. Only that action writes to the hash-chained audit log. There is no code path from model output to the record.</li>
     </ol>
+    <p class="text-equiv">The diagram plays one recorded case from its committed trace. Each stage lights up in turn, and any flag it raises drops into the flag tray, where it stays. A dashed "model → record" arrow runs from the model stages towards the audit log and is stopped short: there is no code path from model output to the record. The buttons switch between the clean and the unsafe recorded case and replay the diagram from the start.</p>
     <p class="caption">In the unsafe recorded case, rule R2-02 raises a BLOCK flag and CONFIRM is disabled: the pharmacist can only correct or ask the prescriber. <a href="replay.html">Watch the recorded cases in the replay viewer.</a></p>
   </div>
 </section>
